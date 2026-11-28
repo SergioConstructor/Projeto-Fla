@@ -1,0 +1,235 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+ * Design tokens — the site is dark-only (luxury black & gold).
+ * shadcn/ui semantic tokens are mapped onto the brand palette.
+ * ------------------------------------------------------------------ */
+:root {
+  --radius: 0.25rem;
+
+  --ink: #0d0b09;
+  --ink-2: #15120e;
+  --ink-3: #1d1914;
+  --cream: #f5efe6;
+  --gold: #c9a45c;
+  --gold-light: #f3dfa2;
+  --gold-deep: #8a6a2f;
+  --line: rgb(201 164 92 / 0.18);
+
+  --background: var(--ink);
+  --foreground: var(--cream);
+  --card: var(--ink-2);
+  --card-foreground: var(--cream);
+  --popover: var(--ink-3);
+  --popover-foreground: var(--cream);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: var(--ink-3);
+  --secondary-foreground: var(--cream);
+  --muted: var(--ink-3);
+  --muted-foreground: rgb(245 239 230 / 0.62);
+  --accent: rgb(201 164 92 / 0.12);
+  --accent-foreground: var(--gold-light);
+  --destructive: #e5484d;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--gold);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-cream: var(--cream);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-deep: var(--gold-deep);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  --font-display: var(--font-cormorant), 'Times New Roman', serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-gold-shine: gold-shine 6s linear infinite;
+  --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-breathe: breathe 9s ease-in-out infinite;
+  --animate-drip: drip 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-radar: radar 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  --animate-nudge: nudge 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes gold-shine {
+    to { background-position: 200% center; }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes breathe {
+    50% { transform: scale(1.12) translate(-3%, 4%); opacity: 0.7; }
+  }
+  @keyframes drip {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  @keyframes radar {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(5); opacity: 0; }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+  @keyframes nudge {
+    50% { transform: translateX(10px); }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans font-light antialiased;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  body.is-loading {
+    overflow: hidden;
+  }
+}
+
+/* ---------- Brand utilities ---------- */
+@utility container-luxe {
+  width: min(1240px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+@utility section-pad {
+  padding-block: clamp(6rem, 12vw, 10rem);
+}
+
+@utility bg-gold-gradient {
+  background-image: linear-gradient(115deg, #8a6a2f 0%, #c9a45c 28%, #f3dfa2 50%, #c9a45c 72%, #8a6a2f 100%);
+  background-size: 200% auto;
+}
+
+@utility text-gold-gradient {
+  background-image: linear-gradient(115deg, #8a6a2f 0%, #c9a45c 28%, #f3dfa2 50%, #c9a45c 72%, #8a6a2f 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-outline-gold {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(201 164 92 / 0.45);
+}
+
+@utility eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+@utility arch {
+  border-radius: 999px 999px 0 0;
+}
+
+/* GSAP SplitText: masked lines/words */
+.split-mask {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Film grain overlay */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5%, 4%); }
+  40% { transform: translate(4%, -6%); }
+  60% { transform: translate(-3%, 7%); }
+  80% { transform: translate(6%, -2%); }
+}
+
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
